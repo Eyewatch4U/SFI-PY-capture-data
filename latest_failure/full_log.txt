@@ -1,60 +1,28 @@
 → Navegando a Meltwater...
-  page.url = https://app.meltwater.com/report/public/UwB9MeLikQEa38TAR4rjQPpK/snapshot
-  page.title = Generating
-→ Password gate detectado, enviando passcode...
-  Post-reload: Generating
-→ Esperando .gz (hasta 300s, sin recargas agresivas)...
-✓ URL .gz detectada
-  señal=20090216  size=25409130B
-✓ Snapshot CON datos (señal=20090216).
-→ POST directo al worker /ingest ...
 
-✗ ERROR: <urlopen error The write operation timed out>
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1361, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1351, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1397, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1346, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1145, in _send_output
-    self.send(chunk)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1067, in send
-    self.sock.sendall(data)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/ssl.py", line 1286, in sendall
-    v = self.send(byte_view[count:])
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/ssl.py", line 1255, in send
-    return self._sslobj.write(data)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: The write operation timed out
-
-During handling of the above exception, another exception occurred:
+✗ ERROR: Page.goto: net::ERR_TIMED_OUT at https://app.meltwater.com/report/public/UwB9MeLikQEa38TAR4rjQPpK/snapshot
+Call log:
+navigating to "https://app.meltwater.com/report/public/UwB9MeLikQEa38TAR4rjQPpK/snapshot", waiting until "domcontentloaded"
 
 Traceback (most recent call last):
-  File "/home/runner/work/SFI-PY-capture-data/SFI-PY-capture-data/capture_meltwater.py", line 275, in main
-    status = post_to_worker(data)
-             ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/SFI-PY-capture-data/SFI-PY-capture-data/capture_meltwater.py", line 258, in post_to_worker
-    with urllib.request.urlopen(req, timeout=120) as resp:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1404, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1364, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error The write operation timed out>
+  File "/home/runner/work/SFI-PY-capture-data/SFI-PY-capture-data/capture_meltwater.py", line 274, in main
+    gz_url, data = await capture_gz_url()
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/SFI-PY-capture-data/SFI-PY-capture-data/capture_meltwater.py", line 151, in capture_gz_url
+    await page.goto(MELTWATER_URL, wait_until="domcontentloaded", timeout=60_000)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/async_api/_generated.py", line 8810, in goto
+    await self._impl_obj.goto(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/_page.py", line 524, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_TIMED_OUT at https://app.meltwater.com/report/public/UwB9MeLikQEa38TAR4rjQPpK/snapshot
+Call log:
+navigating to "https://app.meltwater.com/report/public/UwB9MeLikQEa38TAR4rjQPpK/snapshot", waiting until "domcontentloaded"
+
